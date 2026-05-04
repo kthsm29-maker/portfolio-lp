@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextStage HR | 人と組織の可能性を広げる</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1f3c;
+      --blue: #1a56db;
+      --light-blue: #e8f0fe;
+      --accent: #f59e0b;
+      --gray: #6b7280;
+      --light-gray: #f3f4f6;
+      --white: #ffffff;
+      --text: #111827;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── ナビ ── */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(13, 31, 60, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { color: var(--white); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.05em; }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      margin-left: 32px; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--white); }
+
+    /* ── ヒーロー ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 60%, #1a56db 100%);
+      display: flex; align-items: center;
+      padding: 100px 40px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; right: -20%;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26,86,219,0.3) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245,158,11,0.2);
+      color: var(--accent);
+      border: 1px solid rgba(245,158,11,0.4);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800; line-height: 1.25;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem; max-width: 560px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--navy);
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 700; text-decoration: none; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.5); color: var(--white);
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 600; text-decoration: none; font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 数字ハイライト ── */
+    .stats {
+      background: var(--white);
+      padding: 60px 40px;
+      display: flex; justify-content: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .stats-inner {
+      max-width: 1100px; width: 100%;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 40px; text-align: center;
+    }
+    .stat-num {
+      font-size: 3rem; font-weight: 800; color: var(--blue);
+      line-height: 1;
+    }
+    .stat-num span { font-size: 1.5rem; }
+    .stat-label { color: var(--gray); font-size: 0.9rem; margin-top: 8px; }
+
+    /* ── セクション共通 ── */
+    section { padding: 100px 40px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      color: var(--blue); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc { color: var(--gray); max-width: 560px; }
+
+    /* ── 特徴 ── */
+    .features { background: var(--light-gray); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .feature-card {
+      background: var(--white); border-radius: 16px;
+      padding: 36px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--light-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── プロセス ── */
+    .process-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 56px; position: relative;
+    }
+    .process-item {
+      text-align: center; padding: 32px 20px; position: relative;
+    }
+    .process-item:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--blue); font-size: 1.4rem;
+    }
+    .process-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--blue); color: var(--white);
+      font-weight: 700; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .process-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .process-item p { color: var(--gray); font-size: 0.85rem; }
+
+    /* ── 実績 ── */
+    .results { background: var(--navy); color: var(--white); }
+    .results .section-title { color: var(--white); }
+    .results .section-desc { color: rgba(255,255,255,0.65); }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .result-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 32px 24px;
+    }
+    .result-card .num {
+      font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1;
+    }
+    .result-card .num span { font-size: 1.2rem; }
+    .result-card .label { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 8px; }
+    .result-card .desc { color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-top: 12px; }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      text-align: center; color: var(--white);
+    }
+    .cta h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; margin-bottom: 16px;
+    }
+    .cta p { color: rgba(255,255,255,0.75); max-width: 500px; margin: 0 auto 40px; }
+
+    /* ── フッター ── */
+    footer {
+      background: #0a1628; color: rgba(255,255,255,0.5);
+      padding: 40px; text-align: center; font-size: 0.85rem;
+    }
+
+    /* ── スクロールアニメ ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── レスポンシブ ── */
+    @media (max-width: 768px) {
+      header { padding: 14px 20px; }
+      nav { display: none; }
+      .hero { padding: 90px 20px 50px; }
+      .stats { padding: 50px 20px; }
+      .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+      section { padding: 70px 20px; }
+      .process-item:not(:last-child)::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ナビ -->
+<header>
+  <div class="logo">Next<span>Stage</span> HR</div>
+  <nav>
+    <a href="#features">特徴</a>
+    <a href="#process">フロー</a>
+    <a href="#results">実績</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🚀 Human Resource Tech</div>
+    <h1>人と組織の<em>可能性</em>を、<br>次のステージへ。</h1>
+    <p>テクノロジーと人の力を掛け合わせ、採用・育成・定着のすべてを最適化。中小企業から上場企業まで、組織づくりの課題を解決します。</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">無料相談を予約する</a>
+      <a href="#features" class="btn-outline">詳しく見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- 数字 -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">850<span>社</span></div>
+      <div class="stat-label">導入企業数</div>
+    </div>
+    <div>
+      <div class="stat-num">92<span>%</span></div>
+      <div class="stat-label">顧客継続率</div>
+    </div>
+    <div>
+      <div class="stat-num">15<span>年</span></div>
+      <div class="stat-label">業界経験</div>
+    </div>
+  </div>
+</div>
+
+<!-- 特徴 -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-tag">Features</div>
+    <h2 class="section-title reveal">選ばれる3つの理由</h2>
+    <p class="section-desc reveal">採用だけでなく、組織全体を俯瞰したサポートで、長期的な成長を実現します。</p>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎯</div>
+        <h3>採用精度の向上</h3>
+        <p>独自のアセスメントと行動特性分析で、ミスマッチを最小化。定着率を平均38%改善します。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <h3>スピーディーな対応</h3>
+        <p>専任コンサルタントが要件定義から内定まで一貫対応。平均採用期間を40日短縮。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📈</div>
+        <h3>データドリブン採用</h3>
+        <p>応募データ・面接結果・入社後の活躍を一元管理。次の採用に活かせる知見を蓄積します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- プロセス -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title reveal">採用成功までの流れ</h2>
+    <p class="section-desc reveal">ヒアリングから内定まで、すべてのフェーズでサポートします。</p>
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-num">1</div>
+        <h4>無料ヒアリング</h4>
+        <p>課題・組織状況・採用要件をお聞きします</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">2</div>
+        <h4>戦略設計</h4>
+        <p>求人票・スクリーニング基準を策定</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">3</div>
+        <h4>候補者選考</h4>
+        <p>母集団形成から書類・面接サポート</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">4</div>
+        <h4>内定・定着</h4>
+        <p>オファー交渉・入社後フォローまで</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 実績 -->
+<section class="results" id="results">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--accent)">Results</div>
+    <h2 class="section-title reveal">導入企業の変化</h2>
+    <p class="section-desc reveal">数値で見る、採用改善の実績です。</p>
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <div class="num">38<span>%</span></div>
+        <div class="label">定着率の改善</div>
+        <div class="desc">入社6ヶ月後の在籍率が業界平均を大きく上回る</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="num">40<span>日</span></div>
+        <div class="label">採用期間の短縮</div>
+        <div class="desc">要件定義から内定まで平均40日削減を実現</div>
+      </div>
+      <div class="result-card reveal">
+        <div class="num">2.4<span>倍</span></div>
+        <div class="label">応募数の増加</div>
+        <div class="desc">求人票・採用ブランディング改善による母集団強化</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="section-inner">
+    <h2 class="reveal">まずは無料相談から<br>はじめましょう</h2>
+    <p class="reveal">採用の悩みをお気軽にご相談ください。担当コンサルタントが30分でお応えします。</p>
+    <a href="#" class="btn-primary reveal" style="display:inline-block">無料相談を予約する →</a>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <p>© 2026 NextStage HR. All rights reserved. ／ このページはポートフォリオ用サンプルです。</p>
+</footer>
+
+<script>
+  // スクロールアニメ
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
