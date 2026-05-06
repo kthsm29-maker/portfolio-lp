@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI自動化ポートフォリオ | 宮内大地</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Hiragino Sans', 'Meiryo', sans-serif; background: #0f1117; color: #e2e8f0; line-height: 1.7; }
+
+    /* ヘッダー */
+    header { padding: 60px 20px 40px; text-align: center; background: linear-gradient(135deg, #0f1117 0%, #1a1f2e 100%); border-bottom: 1px solid #2d3748; }
+    header .badge { display: inline-block; background: #3b82f6; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 16px; }
+    header h1 { font-size: clamp(24px, 5vw, 40px); font-weight: 800; color: #fff; margin-bottom: 10px; }
+    header p { color: #94a3b8; font-size: 15px; }
+
+    /* セクション共通 */
+    section { max-width: 860px; margin: 0 auto; padding: 60px 20px; }
+    .section-title { font-size: 13px; font-weight: 700; color: #3b82f6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .section-heading { font-size: clamp(20px, 4vw, 28px); font-weight: 800; color: #fff; margin-bottom: 40px; border-left: 4px solid #3b82f6; padding-left: 16px; }
+
+    /* カード */
+    .card { background: #1a1f2e; border: 1px solid #2d3748; border-radius: 16px; padding: 36px; margin-bottom: 32px; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: #3b82f6; }
+    .card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+    .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .icon-blue { background: rgba(59,130,246,0.15); }
+    .icon-purple { background: rgba(139,92,246,0.15); }
+    .card-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .card-status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; }
+    .status-active { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .status-dev { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .card-desc { color: #94a3b8; margin-bottom: 24px; font-size: 15px; }
+
+    /* フロー図 */
+    .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .flow-item { background: #0f1117; border: 1px solid #374151; border-radius: 8px; padding: 8px 14px; font-size: 13px; color: #e2e8f0; white-space: nowrap; }
+    .flow-arrow { color: #3b82f6; font-size: 18px; font-weight: 700; }
+
+    /* タグ */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); color: #93c5fd; font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+
+    /* ポイントリスト */
+    .points { list-style: none; margin-bottom: 24px; }
+    .points li { display: flex; align-items: flex-start; gap: 10px; color: #94a3b8; font-size: 14px; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+    .points li:last-child { border-bottom: none; }
+    .points li::before { content: "✓"; color: #10b981; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* スキルセクション */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .skill-card { background: #1a1f2e; border: 1px solid #2d3748; border-radius: 12px; padding: 20px; text-align: center; }
+    .skill-card .emoji { font-size: 28px; margin-bottom: 8px; }
+    .skill-card h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .skill-card p { font-size: 12px; color: #64748b; }
+
+    /* フッター */
+    footer { background: #1a1f2e; border-top: 1px solid #2d3748; padding: 40px 20px; text-align: center; }
+    footer p { color: #64748b; font-size: 14px; }
+    footer a { color: #3b82f6; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* 区切り線 */
+    hr { border: none; border-top: 1px solid #2d3748; margin: 0; }
+
+    @media (max-width: 600px) {
+      .flow { flex-direction: column; align-items: flex-start; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">AI AUTOMATION PORTFOLIO</div>
+  <h1>AI業務自動化 制作物一覧</h1>
+  <p>宮内大地 ／ Claude Code・GAS・Python・API連携を活用した自動化システム</p>
+</header>
+
+<hr>
+
+<!-- 制作物セクション -->
+<section>
+  <div class="section-title">WORKS</div>
+  <h2 class="section-heading">制作物</h2>
+
+  <!-- 制作物①: マネーフォワード -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🔗</div>
+      <div>
+        <div class="card-title">マネーフォワードCloud × Claude Code 連携スクリプト</div>
+        <span class="card-status status-dev">開発中</span>
+      </div>
+    </div>
+
+    <p class="card-desc">
+      マネーフォワードCloudのAPIとClaude Codeを連携させ、領収書の自動解析・仕訳処理・会計データ登録を行う自動化スクリプト。OAuth2認証フローの実装から帳票データのLLM解析まで一気通貫で構築中。
+    </p>
+
+    <div class="flow">
+      <div class="flow-item">📄 領収書画像</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">🤖 Claude API 解析</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">🔑 OAuth2 認証</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">📊 マネーフォワードCloud</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">✅ 仕訳自動登録</div>
+    </div>
+
+    <ul class="points">
+      <li>OAuth2 PKCEフローによるセキュアな認証処理</li>
+      <li>Claude APIによる領収書OCR・勘定科目推定・特殊仕訳対応</li>
+      <li>マネーフォワードCloud API（仕訳帳・勘定科目エンドポイント）との連携</li>
+      <li>Pythonスクリプトとして実装・CLI操作対応</li>
+    </ul>
+
+    <div class="tags">
+      <span class="tag">Claude API</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">Python</span>
+      <span class="tag">OAuth2</span>
+      <span class="tag">REST API</span>
+      <span class="tag">マネーフォワードCloud API</span>
+    </div>
+  </div>
+
+  <!-- 制作物②: X自動投稿 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🐦</div>
+      <div>
+        <div class="card-title">X（Twitter）自動投稿パイプライン</div>
+        <span class="card-status status-active">実稼働中</span>
+      </div>
+    </div>
+
+    <p class="card-desc">
+      週1回・5分の作業でX（Twitter）の1週間分の投稿を自動スケジュール管理するパイプライン。PythonスクリプトでAIが投稿案を生成し、Typefullyで予約投稿まで自動化。実際に運用中。
+    </p>
+
+    <div class="flow">
+      <div class="flow-item">💡 テーマ設定</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">🤖 Claude API 生成</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">📝 Pythonで整形</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">📅 Typefully 予約投稿</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item">🚀 自動配信</div>
+    </div>
+
+    <ul class="points">
+      <li>Claude APIで週7本のツイート案を一括生成（テーマ・トーン指定可）</li>
+      <li>PythonスクリプトでTypefully APIに自動登録・スケジュール設定</li>
+      <li>週1回・約5分の操作で1週間分の投稿を完結</li>
+      <li>実アカウントで稼働中・継続的に改善中</li>
+    </ul>
+
+    <div class="tags">
+      <span class="tag">Claude API</span>
+      <span class="tag">Python</span>
+      <span class="tag">Typefully API</span>
+      <span class="tag">SNS自動化</span>
+      <span class="tag">スケジュール管理</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- スキルセット -->
+<section>
+  <div class="section-title">SKILLS</div>
+  <h2 class="section-heading">技術スタック</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="emoji">🤖</div>
+      <h4>Claude Code / API</h4>
+      <p>エージェント構築・LLM活用自動化</p>
+    </div>
+    <div class="skill-card">
+      <div class="emoji">⚙️</div>
+      <h4>GAS / Python</h4>
+      <p>スクリプト・バックエンド実装</p>
+    </div>
+    <div class="skill-card">
+      <div class="emoji">🔌</div>
+      <h4>API連携</h4>
+      <p>REST API・OAuth2・Webhook</p>
+    </div>
+    <div class="skill-card">
+      <div class="emoji">📋</div>
+      <h4>Notion</h4>
+      <p>情報管理・業務フロー設計</p>
+    </div>
+    <div class="skill-card">
+      <div class="emoji">🔄</div>
+      <h4>業務自動化</h4>
+      <p>要件定義〜実装〜運用まで</p>
+    </div>
+    <div class="skill-card">
+      <div class="emoji">📊</div>
+      <h4>会計・経理DX</h4>
+      <p>マネーフォワード連携・仕訳自動化</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<footer>
+  <p>宮内大地 ／ AI業務自動化エンジニア</p>
+  <p style="margin-top:8px;">
+    <a href="https://crowdworks.jp" target="_blank">CrowdWorks プロフィール</a>
+    　|
+    <a href="https://kthsm29-maker.github.io/portfolio-lp/" target="_blank">Web制作ポートフォリオ</a>
+  </p>
+  <p style="margin-top:16px; font-size:12px;">© 2026 Daichi Miyauchi</p>
+</footer>
+
+</body>
+</html>
